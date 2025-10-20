@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Objective 2 – Finding & Selecting Elements</title>
+  <style>
+    .info-text { color: #444; }
+    .found { outline: 2px solid #4caf50; background: #eaffea; }
+    #log { border: 1px solid #ddd; padding: 8px; margin-top: 12px; font-family: ui-monospace, monospace; }
+  </style>
+</head>
+<body>
+  <h1 id="unique-id">My Unique Heading</h1>
+  <p class="info-text">First info paragraph.</p>
+  <p class="info-text">Second info paragraph.</p>
+  <div id="scope">
+    <div>A simple div inside #scope.</div>
+    <ul>
+      <li>List Item 1</li>
+      <li>List Item 2</li>
+    </ul>
+  </div>
+  <div id="log"><strong>Selections:</strong></div>
+  <script>
+    const log = (...args) => (document.getElementById('log').innerHTML += `<br>${args.join(' ')}`);
+    const heading = document.getElementById('unique-id');
+    heading.classList.add('found');
+    log('getElementById:', heading.textContent);
+    const infos = document.getElementsByClassName('info-text');
+    infos[0].classList.add('found');
+    log('getElementsByClassName count:', infos.length);
+    const paragraphs = document.getElementsByTagName('p');
+    log('getElementsByTagName (p) count:', paragraphs.length);
+    const firstDiv = document.querySelector('#scope div');
+    firstDiv.classList.add('found');
+    log('querySelector #scope div →', firstDiv.textContent);
+    const listItems = document.querySelectorAll('#scope ul li');
+    log('querySelectorAll li count:', listItems.length);
+    listItems.forEach(li => li.classList.add('found'));
+    Array.from(infos).forEach((p, i) => p.setAttribute('data-index', i));
+    const scope = document.getElementById('scope');
+    const scopedLis = scope.querySelectorAll('li');
+    log('Scoped query (within #scope) li count:', scopedLis.length);
+  </script>
+</body>
+</html>

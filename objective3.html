@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Objective 3 – Change Content & Attributes</title>
+  <style>
+    .highlight { background: #fff4c2; }
+    #log { border:1px solid #ddd; padding:8px; margin-top:10px; font-family:ui-monospace,monospace; }
+    button { margin: 4px 6px 0 0; }
+  </style>
+</head>
+<body>
+  <h1 id="myHeading">Original Heading Text</h1>
+  <p id="myParagraph">This is the original paragraph content.</p>
+  <img id="myImage" src="https://via.placeholder.com/150" alt="Placeholder Image">
+  <br><br>
+  <a id="myLink" href="https://www.google.com">Visit Google</a>
+  <div style="margin-top:14px">
+    <button id="btnInnerHTML">Set innerHTML (rich)</button>
+    <button id="btnTextContent">Set textContent (plain)</button>
+    <button id="btnSwapImg">Swap image src/alt</button>
+    <button id="btnLinkAttrs">Change link href/target/text</button>
+    <button id="btnToggleClass">Toggle highlight class</button>
+    <button id="btnDataAttr">Set data-* attribute</button>
+    <button id="btnRemoveAttr">Remove link target</button>
+  </div>
+  <div id="log">Log:</div>
+  <script>
+    const heading   = document.getElementById('myHeading');
+    const paragraph = document.getElementById('myParagraph');
+    const image     = document.getElementById('myImage');
+    const link      = document.getElementById('myLink');
+    const logBox    = document.getElementById('log');
+    const log = (msg) => logBox.innerHTML += `<br>${msg}`;
+    document.getElementById('btnInnerHTML').addEventListener('click', () => {
+      heading.innerHTML = '<strong>New <em>Updated</em> Heading</strong>';
+      log('heading.innerHTML set to rich HTML.');
+    });
+    document.getElementById('btnTextContent').addEventListener('click', () => {
+      paragraph.textContent = 'The paragraph content has been changed to plain text.';
+      log('paragraph.textContent set (plain text).');
+    });
+    document.getElementById('btnSwapImg').addEventListener('click', () => {
+      const newSrc = image.getAttribute('src').includes('placeholder')
+        ? 'https://picsum.photos/id/237/150/150'
+        : 'https://via.placeholder.com/150';
+      image.setAttribute('src', newSrc);
+      image.setAttribute('alt', newSrc.includes('placeholder') ? 'Placeholder Image' : 'Cute Dog Image');
+      log(`image src switched to: ${newSrc}`);
+    });
+    document.getElementById('btnLinkAttrs').addEventListener('click', () => {
+      link.setAttribute('href', 'https://www.w3schools.com');
+      link.setAttribute('target', '_blank');
+      link.textContent = 'Visit W3Schools';
+      log('link href/target/text changed.');
+    });
+    document.getElementById('btnToggleClass').addEventListener('click', () => {
+      paragraph.classList.toggle('highlight');
+      log(`paragraph.classList.toggle('highlight') → ${paragraph.classList.contains('highlight')}`);
+    });
+    document.getElementById('btnDataAttr').addEventListener('click', () => {
+      heading.dataset.version = (Number(heading.dataset.version || 0) + 1).toString();
+      log(`heading.dataset.version = ${heading.dataset.version}`);
+    });
+    document.getElementById('btnRemoveAttr').addEventListener('click', () => {
+      link.removeAttribute('target');
+      log('link target attribute removed (will open in same tab).');
+    });
+  </script>
+</body>
+</html>

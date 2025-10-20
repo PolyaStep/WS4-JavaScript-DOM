@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>DOM Introduction – Hands-On</title>
+  <style>
+    .intro-text { color: #444; }
+    .highlight { background: #fffbcc; padding: 2px 4px; }
+    #log { border: 1px solid #ddd; padding: 8px; min-height: 2rem; margin-top: 10px; font-family: ui-monospace, SFMono-Regular, monospace; }
+  </style>
+</head>
+<body>
+  <h1 id="main-title">Welcome to DOM Scripting!</h1>
+  <p class="intro-text">This is an introductory paragraph.</p>
+  <div id="log">Console mirror:</div>
+
+  <script>
+    const titleEl = document.getElementById('main-title');
+    console.log('Title text:', titleEl.textContent);
+    const intros = document.getElementsByClassName('intro-text');
+    console.log('First intro:', intros[0].textContent);
+    const firstIntro = document.querySelector('.intro-text');
+    const allTextNodes = document.querySelectorAll('h1, p');
+    console.log('Node count (h1+p):', allTextNodes.length);
+    titleEl.textContent = 'DOM Scripting: Title Updated via JS';
+    firstIntro.classList.add('highlight');
+    firstIntro.setAttribute('data-note', 'updated');
+    const note = document.createElement('p');
+    note.textContent = 'This paragraph was created and appended with JavaScript.';
+    document.body.appendChild(note);
+    const logBox = document.getElementById('log');
+    function logToBox(...args) {
+      logBox.innerHTML += '<br>' + args.map(String).join(' ');
+    }
+    logToBox('Title text:', titleEl.textContent);
+    logToBox('First intro:', intros[0].textContent);
+    logToBox('Node count (h1+p):', allTextNodes.length);
+  </script>
+</body>
+</html>

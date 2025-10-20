@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Objective 5 – Dynamic Element Creation</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    .controls { margin: 10px 0; }
+    .controls button { margin-right: 6px; }
+    .card { border: 1px solid #ddd; border-radius: 8px; padding: 10px; margin: 8px 0; }
+    ul { margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <h1>Dynamic Element Creation Demo</h1>
+  <div class="controls">
+    <button id="addParagraphBtn">Add Paragraph (append to body)</button>
+    <button id="addListItemBtn">Add List Item (append to UL)</button>
+    <button id="prependListItemBtn">Prepend List Item</button>
+    <button id="insertBeforeBtn">Insert Before UL</button>
+    <button id="addBatchBtn">Add 5 Items (DocumentFragment)</button>
+    <button id="addCardFromTemplateBtn">Add Card (from &lt;template&gt;)</button>
+  </div>
+  <ul id="myList">
+    <li>Existing List Item 1</li>
+  </ul>
+  <template id="cardTpl">
+    <div class="card">
+      <h3 class="title"></h3>
+      <p class="desc"></p>
+    </div>
+  </template>
+  <script>
+    let paragraphCount = 0;
+    let listItemCount = 1;
+    let cardCount = 0;
+    document.getElementById('addParagraphBtn').addEventListener('click', () => {
+      const p = document.createElement('p');
+      p.textContent = `Paragraph #${++paragraphCount}`;
+      p.style.color = 'blue';
+      document.body.appendChild(p);
+    });
+    const myList = document.getElementById('myList');
+    document.getElementById('addListItemBtn').addEventListener('click', () => {
+      const li = document.createElement('li');
+      li.textContent = `New List Item ${++listItemCount}`;
+      myList.appendChild(li);
+    });
+    document.getElementById('prependListItemBtn').addEventListener('click', () => {
+      const li = document.createElement('li');
+      li.textContent = `Prepended Item ${++listItemCount}`;
+      myList.prepend(li);
+    });
+    document.getElementById('insertBeforeBtn').addEventListener('click', () => {
+      const note = document.createElement('div');
+      note.className = 'card';
+      note.textContent = 'This note was inserted BEFORE the list.';
+      document.body.insertBefore(note, myList);
+    });
+    document.getElementById('addBatchBtn').addEventListener('click', () => {
+      const frag = document.createDocumentFragment();
+      for (let i = 0; i < 5; i++) {
+        const li = document.createElement('li');
+        li.textContent = `Batch item ${++listItemCount}`;
+        frag.appendChild(li);
+      }
+      myList.appendChild(frag);
+    });
+    document.getElementById('addCardFromTemplateBtn').addEventListener('click', () => {
+      const tpl = document.getElementById('cardTpl');
+      const clone = tpl.content.cloneNode(true);
+      const n = ++cardCount;
+      clone.querySelector('.title').textContent = `Card #${n}`;
+      clone.querySelector('.desc').textContent = 'This card was created from a <template> and inserted via JS.';
+      document.body.appendChild(clone);
+    });
+  </script>
+</body>
+</html>

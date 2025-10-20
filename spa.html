@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mini SPA Demo</title>
+  <style>
+    nav button { margin-right: 6px; }
+    section { display: none; }
+    section.active { display: block; padding: 10px; border: 1px solid #ddd; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <h1>Simple SPA Example</h1>
+  <nav>
+    <button data-target="home">Home</button>
+    <button data-target="about">About</button>
+    <button data-target="contact">Contact</button>
+  </nav>
+  <section id="home" class="active">
+    <h2>Welcome!</h2>
+    <p>This is the Home section — no page reload happens.</p>
+  </section>
+  <section id="about">
+    <h2>About</h2>
+    <p>This content is shown dynamically via JavaScript.</p>
+  </section>
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>You can add forms or dynamic data here.</p>
+  </section>
+  <script>
+    const buttons = document.querySelectorAll('nav button');
+    const sections = document.querySelectorAll('section');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.target;
+        sections.forEach(sec => sec.classList.remove('active'));
+        document.getElementById(target).classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

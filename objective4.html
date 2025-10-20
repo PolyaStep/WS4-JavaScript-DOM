@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Objective 4 – Modifying CSS & Animations</title>
+  <style>
+    :root { --accent: #e91e63; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    .panel { padding: 12px; border: 1px solid #ddd; border-radius: 8px; margin: 10px 0; }
+    .btn { padding: 8px 12px; border: 1px solid #ccc; border-radius: 6px; cursor: pointer; background:#fafafa; }
+    .btn + .btn { margin-left: 6px; }
+    .red-background {
+      background: #d32f2f;
+      color: #fff;
+    }
+    #box {
+      width: 120px; height: 120px;
+      background: #f1f1f1;
+      border-radius: 10px;
+      transition: transform .35s ease, background-color .35s ease;
+    }
+    .grow {
+      transform: scale(1.15) rotate(2deg);
+      background: #ffe0ec;
+    }
+    .fade-in {
+      opacity: 0;
+      animation: fadeIn 1.2s ease forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .fade-in { animation-duration: 0.01s; }
+      #box { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <h1 id="title">Dynamic Styles & Animation</h1>
+  <div class="panel">
+    <p id="para">This paragraph will switch between normal and red background.</p>
+    <button class="btn" id="toggleBgBtn">Toggle Red Background (classList)</button>
+  </div>
+  <div class="panel">
+    <div id="box"></div>
+    <button class="btn" id="inlineStyleBtn">Toggle Size/Color (inline styles)</button>
+  </div>
+  <div class="panel">
+    <h2 id="toFade" style="opacity:0">I will fade in via CSS keyframes</h2>
+    <button class="btn" id="fadeBtn">Fade In</button>
+    <button class="btn" id="replayFadeBtn">Replay Fade</button>
+  </div>
+  <script>
+    const para = document.getElementById('para');
+    document.getElementById('toggleBgBtn').addEventListener('click', () => {
+      para.classList.toggle('red-background');
+    });
+    const box = document.getElementById('box');
+    let grown = false;
+    document.getElementById('inlineStyleBtn').addEventListener('click', () => {
+      grown = !grown;
+      if (grown) {
+        box.style.transform = 'scale(1.15) rotate(2deg)';
+        box.style.backgroundColor = '#ffe0ec';
+      } else {
+        box.style.transform = '';
+        box.style.backgroundColor = '';
+      }
+    });
+    const toFade = document.getElementById('toFade');
+    const fadeBtn = document.getElementById('fadeBtn');
+    const replayBtn = document.getElementById('replayFadeBtn');
+
+    fadeBtn.addEventListener('click', () => {
+      toFade.classList.add('fade-in');
+    });
+    replayBtn.addEventListener('click', () => {
+      toFade.classList.remove('fade-in');
+      void toFade.offsetWidth;
+      toFade.classList.add('fade-in');
+    });
+  </script>
+</body>
+</html>
